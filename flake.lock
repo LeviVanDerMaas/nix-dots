@@ -26,11 +26,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795352588,
-        "narHash": "sha256-fE51n1u77Tm5i6L9/1YF0nP/c55IAIgmsHwx9hC1f/I=",
+        "lastModified": 1795525024,
+        "narHash": "sha256-dTI7EeDZj58m3V+BUX3v+CKkIs8LqAuK+IdDlgyG/Ss=",
         "owner": "LeviVanDerMaas",
         "repo": "neovim-config",
-        "rev": "7e6af81b192bf4b4af114ae0e4a362a4a8567b51",
+        "rev": "77e0fac0621a6aa852917f9c7d7d6cae42f19733",
         "type": "github"
       },
       "original": {
