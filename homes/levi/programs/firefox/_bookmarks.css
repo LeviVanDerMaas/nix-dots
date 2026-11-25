@@ -1,0 +1,5 @@
+/* Adds location and keyword fields back to bookmark "save" dialog */
+.editBMPanel_locationRow, .editBMPanel_keywordRow{
+    visibility: visible !important;
+    display: block !important;
+}

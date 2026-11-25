@@ -36,6 +36,7 @@
       userChrome = /* css */ ''
         ${builtins.readFile ./_protonGeometry.css}
         ${builtins.readFile ./_colors.css}
+        ${builtins.readFile ./_bookmarks.css}
       '';
     };
   };
