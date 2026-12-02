@@ -15,7 +15,7 @@
       imageViewers = [ "qimgv.desktop" "firefox.desktop" ];
       videoViewers = [ "vlc.desktop" "mpv.desktop" "firefox.desktop" ];
       audioViewers = videoViewers;
-      pdfViewers = [ "firefox.desktop" "okularApplication_pdf.desktop" ];
+      pdfViewers = [ "okularApplication_pdf.desktop" "firefox.desktop" ];
     in
     rec {
       enable = true;
@@ -27,6 +27,7 @@
           "inode/symlink" = fileBrowsers;
 
           "text/*" = textEditors; # '*' is a special feature of the HM module
+          "text/markdown" = textEditors ++ [ "md.obsidian.Obsidian.desktop" ];
           "application/json" = textEditors;
           "application/yaml" = textEditors;
           "application/xml" = textEditors;
@@ -65,15 +66,9 @@
           "application/pdf" = pdfViewers;
         };
 
-      associations.added =
-        let
-          prefix = {};
-          suffix = {};
-          affixedToDefaults =
-            builtins.zipAttrsWith (name: values: builtins.concatLists values)
-            [ prefix defaultApplications suffix ];
-        in
-        if prefix != {} || suffix != {} then affixedToDefaults else defaultApplications;
+      # All default applications must also be associated to the application anyway.
+      # Otherwise it really doesn't matter for our purposes
+      associations.added = defaultApplications;
 
       # Note that there is currently a bug for KService where removed associations are ignored if the file
       # listing them is a symlink https://bugs.kde.org/show_bug.cgi?id=528774
