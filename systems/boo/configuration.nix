@@ -10,9 +10,6 @@
   # System Name
   networking.hostName = "boo";
 
-  # Enable bluetooth
-  hardware.bluetooth.enable = true;
-
   # Custom config modules
   modules = {
     # System-wide

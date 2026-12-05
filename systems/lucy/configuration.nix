@@ -10,9 +10,6 @@
   # System name
   networking.hostName = "lucy";
 
-  # Enable bluetooth
-  hardware.bluetooth.enable = true;
-
   # No hibernation, too risky with Windows dual booting.
   systemd.sleep.settings.Sleep = {
     AllowHibernation = "no";
