@@ -1,4 +1,4 @@
-{ pkgs, lib, fns, ... }:
+{ config, fns, ... }:
 
 {
   # General
@@ -36,6 +36,9 @@
     zsa.enable = true;
     hyprland.enable = true;
     gaming.enable = true;
+    # Prefix with Nintendo to fix issues with Nintendo Switch Pro Controller randomly disconnecting:
+    # https://github.com/DanielOgorchock/linux/issues/33#issuecomment-2855326528
+    bluetooth.systemAlias = "Nintendo ${config.networking.hostName}";
 
     # User-specific
     users.levi.enable = true;
