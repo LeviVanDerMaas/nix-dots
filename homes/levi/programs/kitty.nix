@@ -1,6 +1,15 @@
 { pkgs, lib, ... }:
 
 {
+  # Set as default terminal for any app that support xdg-terminal-exec
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "kitty.desktop" ];
+  };
+  modules.kdeConfig.kdeglobals.General.TerminalApplication = "kitty"; # kde does not yet support xdg-terminal-exec
+  dconf.settings."org/gnome/desktop/default-applications/terminal".exec = "kitty"; # legacy gtk apps use this
+
+
   programs.kitty = {
     enable = true;
 
@@ -117,12 +126,6 @@
       # Layout management
       "ctrl+shift+p" = "next_layout";
       "ctrl+alt+f" = "toggle_layout stack";
-    };
-  };
-
-  modules.kdeConfig.kdeglobals = {
-    General = {
-      TerminalApplication = "kitty";
     };
   };
 }
