@@ -18,7 +18,7 @@
       feedbackSurveyRate = 0; # Never ask "How is claude doing this session?"
       env.CLAUDE_CODE_DISABLE_FEEDBACK_SURVEY = 1; # Neverer ask "How is claude doing this session"
 
-      inputNeedNotifEnabled = true; # Remote sessions send phone push notifications when action is needed
+      inputNeededNotifEnabled = true; # Remote sessions send phone push notifications when action is needed
       agentPushNotifEnabled = true; # Remote sessions send push notifications to phone when claude thinks it needs to.
     };
   };
