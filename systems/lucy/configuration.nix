@@ -17,6 +17,9 @@
     AllowSuspendThenHibernate = "no";
   };
 
+  # Since we are dual-booting, prevent clogging up the boot menu too much
+  boot.loader.systemd-boot.configurationLimit = 10;
+
   # Custom config modules
   modules = {
     # System-wide
