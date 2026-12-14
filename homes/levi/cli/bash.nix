@@ -11,6 +11,7 @@
       "dotglob"
       "extglob"
       "globstar"
+      "failglob"
     ];
 
     shellAliases =
@@ -47,6 +48,7 @@
     # not automtically sourced by non-interactive shells, there are some weird
     # edge cases where it does like remote shells.
     initExtra = /* bash */ ''
+      VISUAL='nvim +norm!G$' # Make ctrl-x+ctrl-e start at the end (DON'T EXPORT)
       nixpkgs=${pkgs.path}
 
       # Given a path, print its full symlink chain. Not safe against cycles
