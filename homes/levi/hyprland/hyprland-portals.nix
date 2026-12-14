@@ -10,9 +10,4 @@ lib.mkIf cfg.enable {
   xdg.portal.config.hyprland = {
     default = "hyprland;kde;gtk";
   };
-
-  wayland.windowManager.hyprland.extraConfig = /* lua */ ''
-    -- Coaxes *most* gtk3 apps to use xdg portals, because this is not the default for gtk3.
-    hl.env("GTK_USE_PORTAL", "1")
-  '';
 }

@@ -37,6 +37,9 @@ in
     };
   };
 
+  # Coaxes most GTK3 apps to use desktop portals, which they don't by default
+  home.sessionVariables.GTK_USE_PORTAL = 1;
+
   # Some software will only behave with theming if you set this (i.e. adjust
   # font color), especially software that has heavy integration with DEs
   # normally and GTK4 stuff. Also for Wayland software this may work only if
