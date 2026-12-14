@@ -10,10 +10,15 @@ let
   };
 in
 {
+  # Shell integration
+  home.shellAliases.yazi = "y";
+  programs.yazi = {
+    shellWrapperName = "y";
+    enableBashIntegration = true;
+  };
+
   programs.yazi = {
     enable = true;
-    enableBashIntegration = true;
-    shellWrapperName = "y";
 
     flavors = { catppuccin-mocha = catppuccin-mocha-flavor; };
     theme = { flavor = { dark = "catppuccin-mocha"; }; };
@@ -42,7 +47,7 @@ in
         { mime = "application/{json,ndjson}"; use = [ "edit" "xdg-open" ]; }
         { mime = "{audio,video}/*"; use = [ "play" ]; } # Media
         { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}"; use = [ "extract" "xdg-open" "gui-manager" ]; }
-        
+
         # Empty file
         { mime = "inode/empty"; use = [ "edit" ]; }
         { mime = "*"; use = [ "xdg-open" ]; }
@@ -70,7 +75,7 @@ in
 
 
         # Selection
-        { on = "<S-Space>"; run = "toggle"; desc = "Toggle the current selection state (no hover move)"; }
+        { on = "<S-Space>"; run = [ "toggle" "arrow -1" ]; desc = "Toggle the current selection state (upward)"; }
       ];
     };
   };
