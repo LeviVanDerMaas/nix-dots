@@ -53,12 +53,14 @@
 
       # Given a path, print its full symlink chain. Not safe against cycles
       linkchain() {
-        local p count=1
+        local p t
         for p in "$@"; do
           while [[ -L "$p" ]]; do
-
             printf '%s\n-> ' "$p"
-            p=$(readlink "$p")
+            t=$(readlink -- "$p")
+            # Relative link targets are relative to the link's directory, not the cwd
+            [[ $t == /* ]] || t=$(dirname -- "$p")/$t
+            p=$t
           done
           printf '%s\n' "$p"
         done
@@ -66,14 +68,14 @@
 
       # Given paths in the nix-store, print their top-level dir in the store
       storedirname() {
-        local storeDir=$(nix eval --raw --expr 'builtins.storeDir')
-        local storePath
+        local storeDir storePath
+        storeDir=$(nix eval --raw --expr 'builtins.storeDir') || return
         for storePath in "$@"; do
           local storeRelative="''${storePath#"$storeDir"/}"
           local storeBase="''${storeRelative%%/*}"
           if [[ -z $storeBase ]]; then
             echo ERROR: "$storePath" is not a store path for "$storeDir"! 1>&2
-            exit 1
+            return 1
           fi
           echo "$storeDir"/"$storeBase"
         done
@@ -83,25 +85,26 @@
       # If source's backup already exists, move it back instead.
       # Useful for quicly modifying Home-Manager files for testing purposes.
       bakcp() {
+        local s
         for s in "$@"; do
+          # Strip all trailing slashes (a lone "/" is kept), else we'd get "dir/.bak"
+          while [[ $s == ?*/ ]]; do s=''${s%/}; done
           if [[ -e "$s.bak" ]]; then
-            rm -r "$s"
-            mv "$s.bak" "$s"
+            rm -r -- "$s" && mv -- "$s.bak" "$s" || return
           else
-            mv "$s" "$s.bak"
-            cptree "$s.bak" "$s"
+            mv -- "$s" "$s.bak" && cptree -- "$s.bak" "$s" || return
           fi
         done
       }
 
       # Run a command detached from the calling terminal and process session
-      launch() { setsid $@ < /dev/null &> /dev/null; }
+      launch() { setsid "$@" < /dev/null &> /dev/null; }
 
       # Various variants of `which`
-      whichd() { dirname $(which $@); } # Get the directory of a binary
-      whichr() { realpath $(which $@); } # Get the resolved path to binaries
-      whichrd() { dirname $(realpath $(which $@)); } # Get the resolved directory of a binary
-      whichn() { storedirname $(whichr $@); } # Get the Nix store path in which a binary resides
+      whichd() { local p; for p in "$@"; do p=$(type -P -- "$p") || return; dirname -- "$p"; done; } # Get the directory of a binary
+      whichr() { local p; for p in "$@"; do p=$(type -P -- "$p") || return; realpath -- "$p"; done; } # Get the resolved path to binaries
+      whichrd() { local p; for p in "$@"; do p=$(whichr "$p") || return; dirname -- "$p"; done; } # Get the resolved directory of a binary
+      whichn() { local p; for p in "$@"; do p=$(whichr "$p") || return; storedirname "$p"; done; } # Get the Nix store path in which a binary resides
     '';
   };
 }
