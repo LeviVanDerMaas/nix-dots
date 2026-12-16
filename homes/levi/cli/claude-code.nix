@@ -7,6 +7,9 @@
     mutableSettings = true; # Settings are merged into files upon rebuild, not symlinked.
     settings = {
       theme = "auto";
+
+      attribution = false; # Disables all forms attribution
+
       autoCompactEnabled = true; # Compact windows automatically when the compaction window is hit
       idleCompaction = true; # Create a compaction when the conversation cache expires
       precomputeCompactionEnabled = false; # Do not precompute compactions for autocompact
