@@ -75,7 +75,8 @@ in
 
 
         # Selection
-        { on = "<S-Space>"; run = [ "toggle" "arrow -1" ]; desc = "Toggle the current selection state (upward)"; }
+        # cannot use shift-space: https://github.com/sxyazi/yazi/issues/4568
+        { on = "<C-Space>"; run = [ "toggle" "arrow -1" ]; desc = "Toggle the current selection state (upward)"; }
       ];
     };
   };
