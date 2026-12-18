@@ -9,7 +9,7 @@
 
   xdg.mimeApps =
     let
-      textEditors = [ "nvim.desktop" ];
+      textEditors = [ "org.neovim.nvim.desktop" ];
       fileBrowsers = [ "org.kde.dolphin.desktop" ];
       archivers = [ "org.kde.ark.desktop" ];
       imageViewers = [ "qimgv.desktop" "firefox.desktop" ];
