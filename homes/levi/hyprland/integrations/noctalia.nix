@@ -37,8 +37,16 @@ in
       local function noctBind(keys, cmd, flags)
         hl.bind(keys, DIS.exec_cmd("noctalia msg " .. cmd), flags or {})
       end
-      noctBind("Super_L", "bar-layer-set overlay", { transparent = true })
-      noctBind("Super_L", "bar-layer-set top", { transparent = true, release = true })
+      -- Bar on overlay layer while Super_L is held. Hyprland can miss the release, so also poll it.
+      local barTimer
+      local function barLayer(layer) hl.exec_cmd("noctalia msg bar-layer-set " .. layer) end
+      local function barTop() barTimer:set_enabled(false); barLayer("top") end
+      barTimer = hl.timer(function()
+        if hl.is_key_down("Super_L") then barLayer("overlay") else barTop() end
+      end, { timeout = 250, type = "repeat" })
+      barTimer:set_enabled(false)
+      hl.bind("Super_L", function() barTimer:set_enabled(true) end, { transparent = true })
+      hl.bind("Super_L", barTop, { transparent = true, release = true })
       -- UI toggles
       noctBind("SUPER + SPACE", "panel-toggle launcher")
       noctBind("SUPER + ALT + SPACE", "panel-toggle launcher /win")
