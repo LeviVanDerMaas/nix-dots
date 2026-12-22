@@ -42,6 +42,10 @@ lib.mkIf cfg.enable {
         precise_mouse_move = true, -- Smart split but only when using the mouse
       },
 
+      layers = {
+        allow_new_top_layers_over_existing_fullscreen = false;
+      };
+
       binds = {
         hide_special_on_workspace_change = true,
         scroll_event_delay = 0,

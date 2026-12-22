@@ -20,21 +20,28 @@ in
 
       hl.layer_rule {
         name = "noctalia",
-        match = { namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$" },
+        match = { namespace = "^noctalia-(notification|dock|panel|attached-panel|osd)$" },
         no_anim = true,
         blur = true,
         blur_popups = true,
         ignore_alpha = 0.5
       }
-      -- So that the bar globally will still get fade animations when fading in or out
+      -- The bar's layer, however, will get to slide in and out when its layer is created or removed.
+      -- (different from Noctalia's internal bar hiding mechanism, which does not delete the layer).
       hl.layer_rule {
-        match = { namespace = "^noctalia-bar-Main$" },
+        match = { namespace = "^noctalia-bar-.+$" },
         no_anim = false,
+        animation = "slide"
       }
 
       local function noctBind(keys, cmd, flags)
         hl.bind(keys, DIS.exec_cmd("noctalia msg " .. cmd), flags or {})
       end
+      -- Show the bar while the SUPER key is being held. There is currently a bug with
+      -- Hyprland mod releases sometimes, should be fixed in 0.58: https://github.com/hyprwm/Hyprland/pull/16911
+      -- Consider removing long_press after that.
+      noctBind("Super_L", "bar-layer-set overlay", { long_press = true, transparent = true })
+      noctBind("Super_L", "bar-layer-set top", { transparent = true, release = true })
       -- UI toggles
       noctBind("SUPER + SPACE", "panel-toggle launcher")
       noctBind("SUPER + ALT + SPACE", "panel-toggle launcher /win")
