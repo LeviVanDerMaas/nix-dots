@@ -9,6 +9,8 @@ in
       enable = true;
     };
 
+    modules.hyprland.integrations.grimblast.enable = false; # Let Noctalia handle screenshots.
+
     # Main config
     wayland.windowManager.hyprland.extraConfig = /* lua */ ''
       hl.on("hyprland.start", function ()
@@ -38,8 +40,14 @@ in
       noctBind("SUPER + ALT + SPACE", "panel-toggle launcher /win")
       noctBind("ALT + TAB", "window-switcher")
       noctBind("SUPER + X", "panel-toggle clipboard")
-      -- This does not currently exist in v5 but I assume it will eventually
-      -- noctBind("SUPER + SHIFT + SPACE", "panel-toggle launcher /cmd")
+      -- Screenshots & color picker (the SUPER variant saves each file, the non-SUPER just copies
+      noctBind("PRINT", "screenshot-fullscreen --copy-to-clipboard --no-save-to-file")
+      noctBind("CTRL + PRINT", "screenshot-fullscreen --copy-to-clipboard --no-save-to-file all")
+      noctBind("SHIFT + PRINT", "screenshot-region --freeze-screen --copy-to-clipboard --no-save-to-file")
+      noctBind("SUPER + PRINT", "screenshot-fullscreen --copy-to-clipboard --save-to-file")
+      noctBind("SUPER + CTRL + PRINT", "screenshot-fullscreen --copy-to-clipboard --save-to-file all")
+      noctBind("SUPER + SHIFT + PRINT", "screenshot-region --freeze-screen --copy-to-clipboard --confirm-region --save-to-file")
+      noctBind("ALT + PRINT", "color-pick")
       -- Media controls
       noctBind("XF86AudioPlay", "media toggle", { locked = true })
       noctBind("XF86AudioStop", "media stop", { locked = true })

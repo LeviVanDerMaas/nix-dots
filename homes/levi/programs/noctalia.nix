@@ -181,6 +181,7 @@ in
             category_icons_only = true;
           };
 
+          audio.enable_screenshot_sounds = false;
           screenshot = {
             directory = "${config.home.homeDirectory}/Pictures/Screenshots";
           };
