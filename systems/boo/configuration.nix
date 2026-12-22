@@ -27,7 +27,7 @@
     openrgb = {
       enable = true;
       serverStartDelay = 3;
-      initRunArgs = ''-d "NZXT RGB & Fan Controller" -c 5D0167'';
+      initRunArgs = ''-d "NZXT RGB & Fan Controller" -c E600FF'';
       initRunDelay = 10;
       initRunTries = 20;
     };
