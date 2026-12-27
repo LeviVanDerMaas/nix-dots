@@ -29,9 +29,6 @@
       background_blur = 1;
       background_opacity = "0.80";
       enable_audio_bell = false;
-
-      # Reorders the default layouts and removes "stack" from the enabled ones.
-      # We willl use "stack" with toggle_layout instead
       enabled_layouts = "tall,fat,vertical,horizontal,grid,splits,stack";
     };
 
@@ -59,7 +56,7 @@
       # TABS
       # Opening/closing tabs
       "ctrl+shift+space" = "new_tab_with_cwd";
-      "ctrl+alt+space" = "detach_tab ask";
+      "ctrl+shift+enter" = "detach_tab ask";
       "ctrl+shift+q" = "close_tab";
       # Focussing tabs
       "ctrl+shift+l" = "next_tab";
@@ -82,9 +79,10 @@
 
       # WINDOWS
       # Opening/closing windows
-      "ctrl+shift+enter" = "new_window_with_cwd";
+      "ctrl+alt+space" = "new_window_with_cwd";
       "ctrl+alt+enter" = "detach_window ask";
-      "ctrl+shift+n" = "new_os_window_with_cwd";
+      "ctrl+alt+q" = "close_window";
+      "ctrl+alt+n" = "new_os_window_with_cwd";
       # Focussing windows
       "ctrl+alt+h" = "neighboring_window left";
       "ctrl+alt+j" = "neighboring_window bottom";
@@ -124,7 +122,7 @@
       "shift+alt+9" = "swap_with_window 8";
       "shift+alt+0" = "swap_with_window 9";
       # Layout management
-      "ctrl+shift+p" = "next_layout";
+      "ctrl+alt+p" = "next_layout";
       "ctrl+alt+f" = "toggle_layout stack";
     };
   };
