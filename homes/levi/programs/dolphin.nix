@@ -2,15 +2,10 @@
 
 {
   home.packages = with pkgs.kdePackages; [
-    dolphin
-    ark
-
-    # Dolphin needs support for svg icons, but does not package this by itself.
-    qtsvg
-
-    # Optional deps:
+    dolphin 
     # kio-fuse # Needed to mount remote filesystems via FUSE
-    # kio-extras # Extra remote filesystem protocols (sftp, fish and more)
+
+    ark # KDE archive file management tool that integrates with Dolphin
   ];
 }
 
