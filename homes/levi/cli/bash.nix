@@ -11,7 +11,6 @@
       "dotglob"
       "extglob"
       "globstar"
-      "failglob"
     ];
 
     shellAliases =
