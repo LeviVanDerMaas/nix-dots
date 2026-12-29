@@ -2,8 +2,9 @@
 
 {
   home.packages = with pkgs.kdePackages; [
-    dolphin 
-    # kio-fuse # Needed to mount remote filesystems via FUSE
+    # To use MTP, libmtp udev rules must be installed for the system
+    # To mount remote file systems, kio-fuse must be installed
+    dolphin
 
     ark # KDE archive file management tool that integrates with Dolphin
   ];
