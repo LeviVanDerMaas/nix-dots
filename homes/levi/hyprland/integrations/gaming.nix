@@ -107,6 +107,9 @@ in
       -- GAME SPECIFIC TWEAKS
       -- When not rendering, DbD tends to hang during scene transitions; annoying when queing for match
       hl.window_rule { match = { initial_title = "DeadByDaylight *" }, render_unfocused = true }
+      -- We must internally set Helldivers 2 to Fullscreen because borderless window for some reason
+      -- draws an actual border around the window in the game itself. But Fullscreen handles rejection poorly.
+      hl.window_rule { match = { initial_title = "HELLDIVERS™ 2" }, render_unfocused = true }
       -- Internally setting "Borderless Windowed" is preferable for Overwatch, preventing some cursor
       -- alignment issues and making it work better with Hyprland, but then by default it'll open as a floating window
       hl.window_rule { match = { initial_title = "Overwatch" }, fullscreen = true }
