@@ -83,7 +83,7 @@ in
       hl.bind("SUPER + ALT + G", DIS.exec_cmd(
         -- Notification with active window propeties, and copy to clipboard
         -- Note that the copy will have no effect without a clipboard manager since wl-copy exits.
-        'win=$(hyprctl activewindow); wl-copy --paste-once -- "$win"; hyprctl notify 6 5000 "#ffffff" "$win"'
+        'win="$(hyprctl activewindow)"; wl-copy -- "$win"; hyprctl notify 6 8000 "#ffffff" "$win"'
       ))
 
       -- MOUSE BINDS
